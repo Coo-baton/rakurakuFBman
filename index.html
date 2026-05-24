@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTubeらくらくFBマン — インストールガイド</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #222;
+      background: #f7f7f7;
+    }
+
+    /* ─── ヘッダー ─── */
+    .page-header {
+      background: linear-gradient(135deg, #094067 0%, #1b6ca8 100%);
+      color: #fff;
+      padding: 52px 40px 44px;
+      text-align: center;
+    }
+
+    .page-header .emoji { font-size: 52px; display: block; margin-bottom: 14px; }
+    .page-header h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; letter-spacing: 0.02em; }
+    .page-header p { font-size: 15px; color: rgba(255,255,255,0.75); }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* ─── 本文 ─── */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ─── できること ─── */
+    .overview {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px 32px;
+      margin: 32px 0 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .overview h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #094067;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    .flow-step {
+      background: #e8f4ff;
+      border: 1.5px solid #b3d8f8;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      color: #094067;
+      white-space: nowrap;
+    }
+
+    .flow-arrow { color: #aaa; font-size: 18px; }
+
+    .callout {
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.6;
+    }
+
+    .callout.success { background: #e8f5e9; border-left: 4px solid #4caf50; color: #2e7d32; }
+    .callout.info    { background: #e8f4fd; border-left: 4px solid #2196f3; color: #1565c0; }
+    .callout.warn    { background: #fff8e1; border-left: 4px solid #ffc107; color: #7a5f00; }
+
+    .callout-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ─── セクション ─── */
+    .section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 22px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      background: #3da9fc;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* ─── ステップ ─── */
+    .steps { list-style: none; }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .step-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      background: #094067;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .step-body { flex: 1; }
+
+    .step-body strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 5px;
+    }
+
+    .step-body p, .step-body li {
+      font-size: 13.5px;
+      color: #555;
+      line-height: 1.75;
+    }
+
+    /* ─── コードブロック ─── */
+    .code-block {
+      background: #1e1e1e;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 13px;
+      color: #d4d4d4;
+      margin-top: 10px;
+      word-break: break-all;
+      line-height: 1.6;
+    }
+
+    .code-block .hl { color: #ef4565; font-weight: 700; }
+
+    /* ─── UI モック ─── */
+    .ui-mock {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .click-target {
+      display: inline-block;
+      border-radius: 5px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .click-target.blue  { background: #1a73e8; }
+    .click-target.green { background: #2a9d5c; }
+    .click-target.gray  { background: #555; }
+
+    /* ─── 使い方グリッド ─── */
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .usage-card {
+      background: #f9f9f9;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .usage-card .icon  { font-size: 30px; margin-bottom: 10px; }
+    .usage-card .title { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 5px; }
+    .usage-card .desc  { font-size: 11.5px; color: #777; line-height: 1.55; }
+
+    /* ─── ショートカット表 ─── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: #f0f4f8;
+      padding: 9px 14px;
+      text-align: left;
+      font-weight: 700;
+      color: #094067;
+      border-bottom: 2px solid #d0dde9;
+    }
+
+    td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; color: #444; }
+    tr:last-child td { border-bottom: none; }
+
+    .key {
+      display: inline-block;
+      background: #222;
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 12px;
+      font-family: monospace;
+      font-weight: 700;
+    }
+
+    /* ─── パネル説明モック ─── */
+    .panel-mock {
+      background: #fffffe;
+      border: 1.5px solid #d0dde9;
+      border-radius: 14px;
+      width: 280px;
+      box-shadow: 0 2px 12px rgba(9,64,103,0.10);
+      margin: 16px auto 0;
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    .panel-mock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px 9px;
+      border-bottom: 1px solid #d0dde9;
+    }
+
+    .panel-mock-title { font-weight: 700; color: #094067; font-size: 13px; }
+    .panel-mock-btns  { display: flex; gap: 4px; }
+    .panel-mock-btn   {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: #f0f4f8; display: flex; align-items: center;
+      justify-content: center; font-size: 12px; color: #5f6c7b;
+    }
+
+    .panel-mock-time {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 8px;
+    }
+
+    .panel-mock-time-val { font-size: 24px; font-weight: 800; color: #094067; }
+    .panel-mock-pin {
+      background: #3dbb9c; color: #fff;
+      border-radius: 8px; padding: 5px 11px;
+      font-size: 11px; font-weight: 700;
+    }
+
+    .panel-mock-banner {
+      margin: 0 14px 6px;
+      background: #edfaf5; border: 1px solid #b6ecd8;
+      border-radius: 7px; padding: 5px 10px;
+      font-size: 11px; color: #3dbb9c; font-weight: 600;
+    }
+
+    .panel-mock-body { padding: 8px 14px 12px; }
+    .panel-mock-label { font-size: 10px; font-weight: 700; color: #094067; margin-bottom: 3px; }
+    .panel-mock-input {
+      width: 100%; background: #fff; border: 1.5px solid #d0dde9;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px;
+      color: #094067; margin-bottom: 8px;
+    }
+
+    .panel-mock-btn-send {
+      width: 100%; background: #3da9fc; border-radius: 9px;
+      color: #fff; font-size: 13px; font-weight: 700;
+      padding: 9px 0; text-align: center; margin-top: 4px;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-item { border-bottom: 1px solid #f0f0f0; padding: 16px 0; }
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-q {
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .faq-q::before {
+      content: 'Q';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px; min-width: 22px;
+      background: #3da9fc; color: #fff;
+      border-radius: 50%; font-size: 12px; font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .faq-a { font-size: 13.5px; color: #555; margin-left: 30px; line-height: 1.7; }
+
+    /* ─── フッター ─── */
+    .footer {
+      text-align: center; font-size: 12px; color: #aaa; margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <span class="emoji">📝</span>
+  <h1>YouTubeらくらくFBマン</h1>
+  <p>YouTube動画にタイムコード付きFBを記録する Chrome 拡張機能</p>
+  <div class="badges">
+    <span class="badge">⏱ セットアップ約5分</span>
+    <span class="badge">🔑 Googleログインのみ</span>
+    <span class="badge">📊 Sheetsに自動記録</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── できること ── -->
+  <div class="overview">
+    <h2>🎬 このツールでできること</h2>
+    <div class="flow">
+      <div class="flow-step">① YouTube で動画を再生</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">② 気になった場面で一時停止</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">③ コメントを入力して送信</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-step">④ スプレッドシートに自動記録</div>
+    </div>
+    <div class="callout success">
+      <span class="callout-icon">✅</span>
+      <div>
+        <strong>Frame.io のような動画FB が YouTube で実現！</strong><br>
+        一時停止した瞬間のタイムコードが自動で記録され、セルをクリックするとその場面から動画が再生されます。
+      </div>
+    </div>
+    <div class="callout info" style="margin-top:10px;">
+      <span class="callout-icon">ℹ️</span>
+      <div>Apps Script の設定は不要です。初回ログイン（Google認証）だけで使えます。</div>
+    </div>
+  </div>
+
+
+  <!-- ── STEP 1: フォルダの入手 ── -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">1</span>
+      拡張機能フォルダを入手する
+    </div>
+    <ul class="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>フォルダを受け取る</strong>
+          <p>担当者から <code>youtube-fb-extension</code> フォルダを受け取ります。<br>
+          場所はどこでも OK ですが、<strong>インストール後は移動・削除しないでください</strong>（削除すると動かなくなります）。</p>
+          <div class="callout warn" style="margin-top:10px;">
+            <span class="callout-icon">⚠️</span>
+            <div>デスクトップや書類フォルダなど、ずっと置いておける場所に保存してください。</div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+
+  <!-- ── STEP 2: Chromeにインストール ── -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">2</span>
+      Chrome にインストールする
+    </div>
+    <ul class="steps">
+
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Chrome の拡張機能ページを開く</strong>
+          <p>Chrome のアドレスバーに以下を入力して Enter を押します。</p>
+          <div class="code-block">chrome://extensions</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>デベロッパーモードをオンにする</strong>
+          <p>ページ右上の「デベロッパーモード」トグルを <span class="click-target green">オン（青色）</span> にします。</p>
+          <div class="ui-mock">ページ右上 → 「デベロッパーモード」のトグルをクリック → 青くなればOK</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>「パッケージ化されていない拡張機能を読み込む」をクリック</strong>
+          <p>左上に表示されるボタンをクリックします。</p>
+          <div class="ui-mock"><span class="click-target blue">パッケージ化されていない拡張機能を読み込む</span></div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>フォルダを選択する</strong>
+          <p>ファイル選択画面が開きます。<br>
+          STEP 1 で保存した <strong><code>youtube-fb-extension</code> フォルダ</strong>を選択して「フォルダーを選択」をクリック。</p>
+          <div class="callout warn" style="margin-top:10px;">
+            <span class="callout-icon">⚠️</span>
+            <div>フォルダの<strong>中のファイルではなく</strong>、<strong>フォルダ自体</strong>を選択してください。</div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>インストール完了を確認する</strong>
+          <p>「YouTubeらくらくFBマン 2.0.0」が一覧に表示されれば成功です。<br>
+          アドレスバー右の 🧩 ボタンから固定しておくと便利です。</p>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+
+  <!-- ── STEP 3: 初期設定 ── -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">3</span>
+      初期設定をする
+    </div>
+    <ul class="steps">
+
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>YouTube の動画ページを開く</strong>
+          <p>FBしたい動画を YouTube で開きます。<br>
+          右上に「📝 らくらくFBマン」パネルが自動で表示されます。</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>⚙️ ボタンから設定を開く</strong>
+          <p>パネル右上の ⚙️ ボタンをクリックすると設定画面に切り替わります。</p>
+          <div class="panel-mock">
+            <div class="panel-mock-header">
+              <span class="panel-mock-title">📝 らくらくFBマン</span>
+              <div class="panel-mock-btns">
+                <div class="panel-mock-btn" style="background:#3da9fc; color:#fff; font-size:11px;">⚙️</div>
+                <div class="panel-mock-btn">−</div>
+                <div class="panel-mock-btn">×</div>
+              </div>
+            </div>
+            <div style="padding:10px 14px; font-size:11px; color:#5f6c7b;">← ⚙️ をクリック</div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>スプレッドシートの情報を入力する</strong>
+          <p>以下の 2 項目を入力して「保存する」を押します。</p>
+
+          <table style="margin-top:12px;">
+            <tr>
+              <th>項目</th>
+              <th>入力内容</th>
+            </tr>
+            <tr>
+              <td><strong>スプレッドシート ID</strong></td>
+              <td>
+                スプレッドシートのURLの <code>/d/</code> と <code>/edit</code> の間の文字列をコピーして貼り付けてください。<br>
+                <div class="code-block" style="margin-top:6px;">
+                  https://docs.google.com/spreadsheets/d/<span class="hl">〇〇〇〇〇〇〇〇〇〇〇〇</span>/edit...
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>シート（タブ）名</strong></td>
+              <td>書き込みたいタブの名前（例：<code>Ver1指摘</code>）<br>スプレッドシート下部のタブ名と<strong>完全一致</strong>させてください</td>
+            </tr>
+            <tr>
+              <td>書き込み開始行</td>
+              <td>通常は <code>2</code>（ヘッダー行が1行の場合）</td>
+            </tr>
+            <tr>
+              <td>担当者名（デフォルト）</td>
+              <td>自分の名前（毎回自動で入力されます）</td>
+            </tr>
+          </table>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+
+
+  <!-- ── STEP 4: 使い方 ── -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">4</span>
+      使い方
+    </div>
+
+    <div class="usage-grid">
+      <div class="usage-card">
+        <div class="icon">▶️</div>
+        <div class="title">① 動画を再生</div>
+        <div class="desc">YouTube で動画を開くとパネルが自動表示されます</div>
+      </div>
+      <div class="usage-card">
+        <div class="icon">⏸️</div>
+        <div class="title">② 一時停止</div>
+        <div class="desc">FBしたい場面で動画を停止すると<br>タイムコードが<br>自動で固定されます</div>
+      </div>
+      <div class="usage-card">
+        <div class="icon">✍️</div>
+        <div class="title">③ コメント入力</div>
+        <div class="desc">担当者名と<br>コメント内容を入力</div>
+      </div>
+      <div class="usage-card">
+        <div class="icon">📤</div>
+        <div class="title">④ 送信</div>
+        <div class="desc">「送信する」を押すとスプレッドシートに自動記録されます</div>
+      </div>
+    </div>
+
+    <div class="callout info" style="margin-top:20px;">
+      <span class="callout-icon">🔑</span>
+      <div>
+        <strong>初回のみ Google ログインが必要です</strong><br>
+        初めて送信するとき、baton8.com アカウントでのログイン確認画面が自動で表示されます。
+        「許可」を押すと次回から自動でログインされます。
+      </div>
+    </div>
+
+    <!-- パネル説明 -->
+    <div style="margin-top:22px;">
+      <p style="font-size:14px; font-weight:700; color:#111; margin-bottom:12px;">パネルの見方</p>
+      <div style="display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;">
+        <div class="panel-mock" style="margin:0;">
+          <div class="panel-mock-header">
+            <span class="panel-mock-title">📝 らくらくFBマン</span>
+            <div class="panel-mock-btns">
+              <div class="panel-mock-btn">⚙️</div>
+              <div class="panel-mock-btn">−</div>
+              <div class="panel-mock-btn">×</div>
+            </div>
+          </div>
+          <div class="panel-mock-time">
+            <div>
+              <div style="font-size:11px;color:#b0bdcc;">現在</div>
+              <div class="panel-mock-time-val">05:42</div>
+            </div>
+            <div class="panel-mock-pin">✓ 固定済み</div>
+          </div>
+          <div class="panel-mock-banner">✓ 固定済み：05:42</div>
+          <div class="panel-mock-body">
+            <div style="height:1px; background:#d0dde9; margin-bottom:10px;"></div>
+            <div class="panel-mock-label">担当者名</div>
+            <div class="panel-mock-input">Coo</div>
+            <div class="panel-mock-label">コメント内容</div>
+            <div class="panel-mock-input" style="height:52px; display:flex; align-items:flex-start; padding-top:6px;">テキストが小さいです</div>
+            <div class="panel-mock-btn-send">送信する</div>
+          </div>
+        </div>
+
+        <div style="flex:1; min-width:200px; font-size:13px; color:#444; line-height:2;">
+          <p>⚙️ &nbsp;設定画面を開く / 閉じる</p>
+          <p>− &nbsp;パネルを最小化</p>
+          <p>× &nbsp;パネルを閉じる（拡張機能ボタンで再表示）</p>
+          <p style="margin-top:8px;">🟢 <strong>固定済み</strong> = 一時停止した場所が記録済み</p>
+          <p>⏱️ <strong>固定</strong> = クリックで手動固定も可能</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ショートカット -->
+    <div style="margin-top:22px;">
+      <p style="font-size:14px; font-weight:700; color:#111; margin-bottom:4px;">⌨️ キーボードショートカット（Mac）</p>
+      <table>
+        <tr><th>キー</th><th>動作</th></tr>
+        <tr>
+          <td><span class="key">⌘</span> + <span class="key">Shift</span> + <span class="key">C</span></td>
+          <td>タイムコードを固定（動画も一時停止）</td>
+        </tr>
+        <tr>
+          <td><span class="key">⌘</span> + <span class="key">Enter</span></td>
+          <td>コメントを送信（コメント入力欄にいるとき）</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ── スプレッドシートの記録内容 ── -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num" style="background:#3dbb9c;">📊</span>
+      スプレッドシートに記録される内容
+    </div>
+    <table>
+      <tr><th>列</th><th>内容</th><th>備考</th></tr>
+      <tr><td><strong>A列</strong></td><td>タイムコード（例：<code>0542</code>）</td><td>クリックするとその場面から動画が再生されます</td></tr>
+      <tr><td><strong>B列</strong></td><td>担当者名</td><td></td></tr>
+      <tr><td><strong>C列</strong></td><td>（空白）</td><td>自由に使用可</td></tr>
+      <tr><td><strong>D列</strong></td><td>コメント内容</td><td></td></tr>
+    </table>
+  </div>
+
+
+  <!-- ── アップデート手順（既存ユーザー向け） ── -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num" style="background:#e67e22;">🔄</span>
+      アップデート手順（既存ユーザー向け）
+    </div>
+    <p style="margin:0 0 12px;">すでに拡張機能をインストール済みの方は、以下の手順で最新版に更新できます。</p>
+
+    <div class="step-box">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>最新版フォルダをダウンロード</strong><br>
+        <a href="https://drive.google.com/drive/folders/1x9HFXpSoMXf5BylH6zI4R4IHj17GkUD1?usp=drive_link" target="_blank" style="display:inline-block;margin-top:8px;padding:8px 18px;background:#4285f4;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold;">📂 Google Drive を開く</a><br>
+        <span style="font-size:13px;color:#555;">ZIP ファイルをダウンロードして解凍してください。</span>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>既存フォルダを新しいフォルダで置き換える</strong><br>
+        以前インストール時に配置した <code>youtube-fb-extension</code> フォルダを<br>
+        ダウンロードした新しいフォルダ（<code>youtube-fb-extension</code>）で<strong>上書き</strong>してください。<br>
+        <span style="font-size:13px;color:#888;">※ フォルダの場所が分からない場合：<code>chrome://extensions</code> を開き、拡張機能の「詳細」→「ソースの表示」でパスを確認できます。</span>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Chrome で拡張機能を再読み込み</strong><br>
+        <code>chrome://extensions</code> を開き、「らくらくFBマン」の
+        <strong>🔄 更新ボタン</strong>（再読み込みアイコン）をクリックします。
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <strong>YouTube タブを再読み込み</strong><br>
+        YouTube を開いているタブで <strong>F5</strong（または <strong>⌘R</strong>）を押して再読み込みすれば完了です。<br>
+        <span style="font-size:13px;color:#3dbb9c;">✅ 設定（スプレッドシート ID・シート名）は引き継がれます。</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── よくある質問 ── -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num" style="background:#5f6c7b;">?</span>
+      よくある質問
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">パネルが表示されません</div>
+      <div class="faq-a">
+        YouTube の動画ページ（URL が <code>youtube.com/watch?v=...</code>）のみ表示されます。<br>
+        それでも出ない場合：<code>chrome://extensions</code> で拡張機能が <strong>オン</strong> になっているか確認してください。<br>
+        または、拡張機能アイコンをクリックするとパネルが表示されます。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">パネルを閉じてしまいました</div>
+      <div class="faq-a">
+        Chrome アドレスバー右の拡張機能アイコン（📝 または 🧩 → らくらくFBマン）をクリックすると再表示されます。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">スプレッドシートに記録されません</div>
+      <div class="faq-a">
+        ① ⚙️ ボタンから設定を確認：スプレッドシート ID とシート名（タブ名と完全一致）を確認<br>
+        ② タブ名の全角・半角・スペースが正確に一致しているか確認<br>
+        ③ baton8.com アカウントでそのスプレッドシートを閲覧・編集できるか確認
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">「Google アカウントでログイン」の画面が出ました</div>
+      <div class="faq-a">
+        初回のみ表示される正常な動作です。<strong>baton8.com のアカウント</strong>でログインして「許可」を押してください。<br>
+        次回からは自動でログインされます。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">別のスプレッドシートやタブを使いたい</div>
+      <div class="faq-a">
+        ⚙️ ボタンから設定を開き、スプレッドシート ID とシート名を変更して「保存する」を押してください。<br>
+        次の送信から新しい設定が反映されます。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">パネルが動画と重なって見づらい</div>
+      <div class="faq-a">
+        パネルのヘッダー部分（「📝 らくらくFBマン」の行）をドラッグすると、好きな位置に移動できます。
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    YouTubeらくらくFBマン v2.0.0 &nbsp;|&nbsp; 不具合・要望は開発担当まで
+  </div>
+
+</div>
+</body>
+</html>
